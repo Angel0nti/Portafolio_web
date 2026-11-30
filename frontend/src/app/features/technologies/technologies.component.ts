@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
+import { ProfileService } from '../../core/services/profile.service';
 
 @Component({
   selector: 'app-technologies',
@@ -6,7 +7,9 @@ import { Component } from '@angular/core';
   templateUrl: './technologies.component.html',
   styleUrl: './technologies.component.css',
 })
-export class TechnologiesComponent {
+export class TechnologiesComponent implements OnInit {
+  private profileService = inject(ProfileService);
+
   technologies = [
     { name: 'HTML5', iconClass: 'devicon-html5-plain colored' },
     { name: 'CSS3', iconClass: 'devicon-css3-plain colored' },
@@ -20,4 +23,17 @@ export class TechnologiesComponent {
     { name: 'Java', iconClass: 'devicon-java-plain colored' },
     { name: 'Spring Boot', iconClass: 'devicon-spring-plain colored' },
   ];
+
+  ngOnInit() {
+    this.profileService.getProfile().subscribe({
+      next: (profile) => {
+        if (profile?.technologies?.length) {
+          this.technologies = profile.technologies;
+        }
+      },
+      error: (err) => {
+        console.log('Could not fetch profile from database:', err);
+      },
+    });
+  }
 }
