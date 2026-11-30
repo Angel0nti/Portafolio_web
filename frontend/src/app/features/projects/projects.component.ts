@@ -53,9 +53,9 @@ export class ProjectsComponent implements OnInit {
     };
 
     this.projectsService.saveProject(projectData).subscribe({
-      next: (response) => {
+      next: (response: any) => {
         console.log('Project successfully saved in backend', response);
-        this.projects.push(projectData);
+        this.projects.push(response.data);
         this.newTitle = '';
         this.newDescription = '';
         this.newUrl = '';
