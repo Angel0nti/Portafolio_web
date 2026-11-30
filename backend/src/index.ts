@@ -96,6 +96,7 @@ const ProfileSchema = new mongoose.Schema(
     email: { type: String, required: true },
     linkedinUrl: { type: String, required: true },
     whatsappUrl: { type: String, required: true },
+    cvUrl: { type: String, required: true },
     technologies: [
       {
         name: { type: String, required: true },
@@ -262,6 +263,7 @@ app.get('/api/profile', async (req, res) => {
         linkedinUrl:
           'https://www.linkedin.com/in/luis-angel-ontiveros-alvarez-568146345/',
         whatsappUrl: 'https://wa.me/526182945349',
+        cvUrl: '/CV_Luis_Angel_Ontiveros_ENG.pdf',
         technologies: [
           { name: 'HTML5', iconClass: 'devicon-html5-plain colored' },
           { name: 'CSS3', iconClass: 'devicon-css3-plain colored' },
@@ -297,6 +299,7 @@ app.patch('/api/profile', verifyToken, async (req, res) => {
       email,
       linkedinUrl,
       whatsappUrl,
+      cvUrl,
       technologies,
     } = req.body;
     const updated = await ProfileModel.findOneAndUpdate(
@@ -309,6 +312,7 @@ app.patch('/api/profile', verifyToken, async (req, res) => {
         email,
         linkedinUrl,
         whatsappUrl,
+        cvUrl,
         technologies,
       },
       { new: true, runValidators: true, upsert: true },
