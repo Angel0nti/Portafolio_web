@@ -1,0 +1,43 @@
+@if (authService.isLoggedIn()) {
+  <div>
+    <button class="edit-profile-btn" (click)="showForm = !showForm">
+      {{ showForm ? 'Cancel' : 'Edit profile' }}
+    </button>
+
+    @if (showForm) {
+      <div class="modal-form">
+        <h4>Edit profile</h4>
+        <label>Name</label>
+        <input type="text" [(ngModel)]="editName" />
+        <label>Profession</label>
+        <input type="text" [(ngModel)]="editProfession" />
+        <label>Photo URL</label>
+        <input type="text" [(ngModel)]="editPhotoUrl" />
+        <label>Description</label>
+        <textarea rows="5" [(ngModel)]="editWhoamI"></textarea>
+        <label>Email</label>
+        <input type="text" [(ngModel)]="editEmail" />
+        <label>LinkedIn URL</label>
+        <input type="text" [(ngModel)]="editLinkedinUrl" />
+        <label>WhatsApp URL</label>
+        <input type="text" [(ngModel)]="editWhatsappUrl" />
+
+        <h4>Technologies</h4>
+        @for (tech of technologies; track tech.name; let i = $index) {
+          <div class="tech-row">
+            <input type="text" placeholder="Name" [(ngModel)]="tech.name" />
+            <input type="text" placeholder="devicon-..." [(ngModel)]="tech.iconClass" />
+            <button type="button" class="delete-btn" (click)="removeTechnology(i)">Delete</button>
+          </div>
+        }
+        <div class="tech-row">
+          <input type="text" placeholder="New technology" [(ngModel)]="newTechName" />
+          <input type="text" placeholder="devicon-..." [(ngModel)]="newTechIconClass" />
+          <button type="button" class="edit-btn" (click)="addTechnology()">Add</button>
+        </div>
+
+        <button (click)="saveProfile()">Save profile</button>
+      </div>
+    }
+  </div>
+}

@@ -1,0 +1,97 @@
+.edit-profile-btn {
+  background-color: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  margin: 10px 0;
+}
+
+.modal-form {
+  background-color: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 25px;
+  margin: 20px 0;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-form h4 {
+  margin: 0 0 5px 0;
+  color: #ffffff;
+  font-size: 1.15rem;
+}
+
+.modal-form label {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+.modal-form input,
+.modal-form textarea {
+  width: 100%;
+  padding: 12px;
+  background-color: #1e293b;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  color: #ffffff;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.modal-form input:focus,
+.modal-form textarea:focus {
+  outline: none;
+  border-color: #38bdf8;
+}
+
+.modal-form > button {
+  background-color: #10b981;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.tech-row {
+  display: flex;
+  gap: 8px;
+}
+
+.tech-row input {
+  flex: 1;
+}
+
+.edit-btn {
+  background-color: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.delete-btn {
+  background-color: #f87171;
+  color: #0f172a;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .tech-row {
+    flex-direction: column;
+  }
+}
