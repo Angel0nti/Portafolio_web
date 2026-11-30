@@ -87,6 +87,27 @@ const StrengthSchema = new mongoose.Schema(
 const StrengthModel =
   mongoose.models.Strength || mongoose.model('Strength', StrengthSchema);
 
+const ProfileSchema = new mongoose.Schema(
+  {
+    name: { type: String, required: true },
+    profession: { type: String, required: true },
+    photoUrl: { type: String, required: true },
+    whoamI: { type: String, required: true },
+    email: { type: String, required: true },
+    linkedinUrl: { type: String, required: true },
+    whatsappUrl: { type: String, required: true },
+    technologies: [
+      {
+        name: { type: String, required: true },
+        iconClass: { type: String, required: true },
+      },
+    ],
+  },
+  { timestamps: true },
+);
+const ProfileModel =
+  mongoose.models.Profile || mongoose.model('Profile', ProfileSchema);
+
 // Middleware para verificar token JWT
 function verifyToken(req: Request, res: Response, next: NextFunction): void {
   const authHeader = req.headers['authorization'];
@@ -223,6 +244,78 @@ app.delete('/api/strengths/:id', verifyToken, async (req, res) => {
     await StrengthModel.findByIdAndDelete(id);
     res.status(200).json({ message: 'Strength deleted' });
   } catch (error) {
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+});
+
+app.get('/api/profile', async (req, res) => {
+  try {
+    let profile = await ProfileModel.findOne();
+    if (!profile) {
+      profile = await ProfileModel.create({
+        name: 'Luis Angel Ontiveros Alvarez',
+        profession: 'Full Stack Software Developer Jr.',
+        photoUrl: '/Angel.png',
+        whoamI:
+          'Electronics Engineer and Junior Software Developer focused on full-stack web development with Node.js, Angular and MongoDB. I have built and deployed four complete applications with JWT authentication, REST APIs and an AI integration (Gemini API). AWS Certified Cloud Practitioner. Seeking a junior role where I can apply what I have learned and keep growing with an experienced team.',
+        email: 'angel0ntialv21@gmail.com',
+        linkedinUrl:
+          'https://www.linkedin.com/in/luis-angel-ontiveros-alvarez-568146345/',
+        whatsappUrl: 'https://wa.me/526182945349',
+        technologies: [
+          { name: 'HTML5', iconClass: 'devicon-html5-plain colored' },
+          { name: 'CSS3', iconClass: 'devicon-css3-plain colored' },
+          { name: 'JavaScript', iconClass: 'devicon-javascript-plain colored' },
+          { name: 'TypeScript', iconClass: 'devicon-typescript-plain colored' },
+          { name: 'Angular', iconClass: 'devicon-angularjs-plain colored' },
+          { name: 'Node.js', iconClass: 'devicon-nodejs-plain colored' },
+          { name: 'Express', iconClass: 'devicon-express-original colored' },
+          { name: 'MongoDB', iconClass: 'devicon-mongodb-plain colored' },
+          {
+            name: 'AWS',
+            iconClass: 'devicon-amazonwebservices-plain-wordmark colored',
+          },
+          { name: 'Java', iconClass: 'devicon-java-plain colored' },
+          { name: 'Spring Boot', iconClass: 'devicon-spring-plain colored' },
+        ],
+      });
+    }
+    res.status(200).json(profile);
+  } catch (error) {
+    console.error('Profile query error:', error);
+    res.status(500).json({ error: 'Internal Server Error' });
+  }
+});
+
+app.patch('/api/profile', verifyToken, async (req, res) => {
+  try {
+    const {
+      name,
+      profession,
+      photoUrl,
+      whoamI,
+      email,
+      linkedinUrl,
+      whatsappUrl,
+      technologies,
+    } = req.body;
+    const updated = await ProfileModel.findOneAndUpdate(
+      {},
+      {
+        name,
+        profession,
+        photoUrl,
+        whoamI,
+        email,
+        linkedinUrl,
+        whatsappUrl,
+        technologies,
+      },
+      { new: true, runValidators: true, upsert: true },
+    );
+    res.status(200).json({ message: 'Profile updated', data: updated });
+  } catch (error) {
+    console.error('Profile update error:', error);
     res.status(500).json({ error: 'Internal Server Error' });
   }
 });
