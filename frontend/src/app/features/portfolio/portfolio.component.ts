@@ -5,12 +5,14 @@ import { TechnologiesComponent } from '../technologies/technologies.component';
 import { ProjectsComponent } from '../projects/projects.component';
 import { ContactComponent } from '../contact/contact.component';
 import { AuthService } from '../../core/services/auth.service';
+import { ProfileEditorComponent } from '../profile-editor/profile-editor.component';
 
 @Component({
   selector: 'app-portfolio',
   standalone: true,
   imports: [
     HeaderComponent,
+    ProfileEditorComponent,
     StrengthsComponent,
     TechnologiesComponent,
     ProjectsComponent,
