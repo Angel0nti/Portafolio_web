@@ -17,5 +17,7 @@ export class TechnologiesComponent {
     { name: 'Express', iconClass: 'devicon-express-original colored' },
     { name: 'MongoDB', iconClass: 'devicon-mongodb-plain colored' },
     { name: 'AWS', iconClass: 'devicon-amazonwebservices-plain-wordmark colored' },
+    { name: 'Java', iconClass: 'devicon-java-plain colored' },
+    { name: 'Spring Boot', iconClass: 'devicon-springboot-plain colored' },
   ];
 }
