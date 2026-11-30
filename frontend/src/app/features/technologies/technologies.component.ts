@@ -18,6 +18,6 @@ export class TechnologiesComponent {
     { name: 'MongoDB', iconClass: 'devicon-mongodb-plain colored' },
     { name: 'AWS', iconClass: 'devicon-amazonwebservices-plain-wordmark colored' },
     { name: 'Java', iconClass: 'devicon-java-plain colored' },
-    { name: 'Spring Boot', iconClass: 'devicon-springboot-plain colored' },
+    { name: 'Spring Boot', iconClass: 'devicon-spring-plain colored' },
   ];
 }
