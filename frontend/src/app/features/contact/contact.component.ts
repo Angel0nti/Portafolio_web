@@ -14,6 +14,7 @@ export class ContactComponent implements OnInit {
     email: 'angel0ntialv21@gmail.com',
     linkedinUrl: 'https://www.linkedin.com/in/luis-angel-ontiveros-alvarez-568146345/',
     whatsappUrl: 'https://wa.me/526182945349',
+    cvUrl: '/CV_Luis_Angel_Ontiveros_ENG.pdf',
   };
 
   ngOnInit() {
@@ -24,6 +25,7 @@ export class ContactComponent implements OnInit {
           email: profile.email ?? this.contactInfo.email,
           linkedinUrl: profile.linkedinUrl ?? this.contactInfo.linkedinUrl,
           whatsappUrl: profile.whatsappUrl ?? this.contactInfo.whatsappUrl,
+          cvUrl: profile.cvUrl ?? this.contactInfo.cvUrl,
         };
       },
       error: (err) => {
