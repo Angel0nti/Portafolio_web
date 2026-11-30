@@ -23,6 +23,7 @@ export class ProfileEditorComponent implements OnInit {
   editEmail = '';
   editLinkedinUrl = '';
   editWhatsappUrl = '';
+  editCvUrl = '';
   technologies: { name: string; iconClass: string }[] = [];
 
   newTechName = '';
@@ -39,6 +40,7 @@ export class ProfileEditorComponent implements OnInit {
         this.editEmail = profile.email ?? '';
         this.editLinkedinUrl = profile.linkedinUrl ?? '';
         this.editWhatsappUrl = profile.whatsappUrl ?? '';
+        this.editCvUrl = profile.cvUrl ?? '';
         this.technologies = (profile.technologies ?? []).map((t: any) => ({
           name: t.name,
           iconClass: t.iconClass,
@@ -73,6 +75,7 @@ export class ProfileEditorComponent implements OnInit {
       email: this.editEmail,
       linkedinUrl: this.editLinkedinUrl,
       whatsappUrl: this.editWhatsappUrl,
+      cvUrl: this.editCvUrl,
       technologies: this.technologies,
     };
 
