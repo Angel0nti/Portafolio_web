@@ -128,6 +128,55 @@ function verifyToken(req: Request, res: Response, next: NextFunction): void {
 }
 
 // -------------------------------------------------------------------------
+// OPEN GRAPH: imagen de cada proyecto leída desde su propia página
+// -------------------------------------------------------------------------
+// Caché en memoria: en Vercel el contenedor se reutiliza entre peticiones,
+// así no visitamos las páginas de los proyectos en cada carga del portafolio.
+const ogCache = new Map<string, { imageUrl: string | null; expires: number }>();
+const OG_CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 horas
+
+async function fetchOgImage(pageUrl: string): Promise<string | null> {
+  const cached = ogCache.get(pageUrl);
+  if (cached && cached.expires > Date.now()) {
+    return cached.imageUrl;
+  }
+
+  let imageUrl: string | null = null;
+  try {
+    const parsed = new URL(pageUrl);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      throw new Error('Unsupported protocol');
+    }
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 3500);
+    const response = await fetch(pageUrl, {
+      signal: controller.signal,
+      headers: { 'User-Agent': 'Mozilla/5.0 (compatible; PortfolioBot/1.0)' },
+    });
+    clearTimeout(timeout);
+    if (response.ok) {
+      const html = (await response.text()).slice(0, 200000);
+      const match =
+        html.match(
+          /<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i,
+        ) ||
+        html.match(
+          /<meta[^>]+content=["']([^"']+)["'][^>]+property=["']og:image["']/i,
+        );
+      if (match) {
+        // Si la imagen viene como ruta relativa, la volvemos absoluta
+        imageUrl = new URL(match[1], pageUrl).href;
+      }
+    }
+  } catch {
+    imageUrl = null;
+  }
+
+  ogCache.set(pageUrl, { imageUrl, expires: Date.now() + OG_CACHE_TTL_MS });
+  return imageUrl;
+}
+
+// -------------------------------------------------------------------------
 // RUTAS DE LA API (Mantienen su lógica intacta y segura)
 // -------------------------------------------------------------------------
 
@@ -163,8 +212,17 @@ app.post('/api/projects', verifyToken, async (req, res) => {
 
 app.get('/api/projects', async (req, res) => {
   try {
-    const projects = await ProjectModel.find();
-    res.status(200).json(projects);
+    const projects = await ProjectModel.find().lean();
+    // Cada proyecto sale con su imageUrl, leída del og:image de su página.
+    // Si una página no responde o no tiene og:image, imageUrl va en null
+    // y el frontend simplemente no muestra imagen en esa tarjeta.
+    const enriched = await Promise.all(
+      projects.map(async (project: any) => ({
+        ...project,
+        imageUrl: await fetchOgImage(project.url),
+      })),
+    );
+    res.status(200).json(enriched);
   } catch (error) {
     console.error('Database query error:', error);
     res.status(500).json({ error: 'Internal Server Error' });
