@@ -11,17 +11,25 @@
   align-items: center;
   gap: 10px;
   background-color: #1e293b;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
   padding: 8px 18px;
   border-radius: 30px;
   font-weight: 600;
   font-size: 0.95rem;
   color: #f1f5f9;
-  transition: background-color 0.2s;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s;
 }
 
 .tech-badge:hover {
   background-color: #334155;
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+/* The Express logo is black; invert it so it shows on the dark badge */
+.tech-badge i.devicon-express-original {
+  filter: invert(1);
 }
 
 .tech-badge i {
