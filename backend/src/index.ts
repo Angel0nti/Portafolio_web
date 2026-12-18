@@ -70,6 +70,7 @@ const ProjectSchema = new mongoose.Schema(
     title: { type: String, required: true },
     description: { type: String, required: true },
     url: { type: String, required: true },
+    technologies: [{ type: String }],
   },
   { timestamps: true },
 );
@@ -196,12 +197,17 @@ app.post('/api/auth/login', loginLimiter, (req, res) => {
 
 app.post('/api/projects', verifyToken, async (req, res) => {
   try {
-    const { title, description, url } = req.body;
+    const { title, description, url, technologies } = req.body;
     if (!title || !description || !url) {
       res.status(400).json({ error: 'Missing required fields' });
       return;
     }
-    const newProject = new ProjectModel({ title, description, url });
+    const newProject = new ProjectModel({
+      title,
+      description,
+      url,
+      technologies: Array.isArray(technologies) ? technologies : [],
+    });
     const savedProject = await newProject.save();
     res.status(201).json({ message: 'Project saved', data: savedProject });
   } catch (error) {
@@ -243,10 +249,15 @@ app.delete('/api/projects/:id', verifyToken, async (req, res) => {
 app.patch('/api/projects/:id', verifyToken, async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, description, url } = req.body;
+    const { title, description, url, technologies } = req.body;
     const updated = await ProjectModel.findByIdAndUpdate(
       id,
-      { title, description, url },
+      {
+        title,
+        description,
+        url,
+        technologies: Array.isArray(technologies) ? technologies : [],
+      },
       { new: true },
     );
     res
