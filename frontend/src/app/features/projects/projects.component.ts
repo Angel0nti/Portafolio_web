@@ -20,12 +20,14 @@ export class ProjectsComponent implements OnInit {
   newTitle = '';
   newDescription = '';
   newUrl = '';
+  newTechnologies = '';
 
   // Edit state
   editingId: string | null = null;
   editTitle = '';
   editDescription = '';
   editUrl = '';
+  editTechnologies = '';
 
   ngOnInit() {
     this.projectsService.getProjects().subscribe({
@@ -50,6 +52,7 @@ export class ProjectsComponent implements OnInit {
       title: this.newTitle,
       description: this.newDescription,
       url: this.newUrl,
+      technologies: this.parseTechnologies(this.newTechnologies),
     };
 
     this.projectsService.saveProject(projectData).subscribe({
@@ -59,6 +62,7 @@ export class ProjectsComponent implements OnInit {
         this.newTitle = '';
         this.newDescription = '';
         this.newUrl = '';
+        this.newTechnologies = '';
         this.showform = false;
       },
       error: (_err: unknown) => {
@@ -83,6 +87,7 @@ export class ProjectsComponent implements OnInit {
     this.editTitle = proj.title;
     this.editDescription = proj.description;
     this.editUrl = proj.url;
+    this.editTechnologies = (proj.technologies ?? []).join(', ');
   }
 
   cancelEdit() {
@@ -95,7 +100,12 @@ export class ProjectsComponent implements OnInit {
       return;
     }
 
-    const updated = { title: this.editTitle, description: this.editDescription, url: this.editUrl };
+    const updated = {
+      title: this.editTitle,
+      description: this.editDescription,
+      url: this.editUrl,
+      technologies: this.parseTechnologies(this.editTechnologies),
+    };
 
     this.projectsService.updateProject(this.editingId!, updated).subscribe({
       next: () => {
@@ -105,6 +115,14 @@ export class ProjectsComponent implements OnInit {
       },
       error: (_err: unknown) => alert('Could not update project.'),
     });
+  }
+
+  // "Angular, Node.js, MongoDB" -> ["Angular", "Node.js", "MongoDB"]
+  private parseTechnologies(text: string): string[] {
+    return text
+      .split(',')
+      .map((tech) => tech.trim())
+      .filter((tech) => tech.length > 0);
   }
 
   goToProject(url: string) {
