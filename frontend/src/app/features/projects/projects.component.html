@@ -38,6 +38,9 @@
           </div>
         } @else {
           <div (click)="goToProject(proj.url)">
+            @if (proj.imageUrl) {
+              <img class="project-image" [src]="proj.imageUrl" [alt]="proj.title" loading="lazy" />
+            }
             <h4>{{ proj.title }}</h4>
             <p>{{ proj.description }}</p>
             <small>Link: {{ proj.url }}</small>
