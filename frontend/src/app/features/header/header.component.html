@@ -3,4 +3,18 @@
   <h1>Ing. {{ name }}</h1>
   <h2>{{ profession }}</h2>
   <p>{{ whoamI }}</p>
+  <div class="header-actions">
+    <a [href]="cvUrl" download class="btn-primary">
+      <i class="fas fa-file-download"></i>
+      <span>Download CV</span>
+    </a>
+    <a [href]="githubUrl" target="_blank" rel="noopener" class="btn-ghost">
+      <i class="devicon-github-original"></i>
+      <span>GitHub</span>
+    </a>
+    <a [href]="linkedinUrl" target="_blank" rel="noopener" class="btn-ghost">
+      <i class="devicon-linkedin-plain"></i>
+      <span>LinkedIn</span>
+    </a>
+  </div>
 </header>

@@ -22,18 +22,71 @@
 .header-profile p {
   font-size: 1.05rem;
   line-height: 1.6;
-  color: #ffffff; /* Muted slate gray for long text blocks */
+  color: #cbd5e1; /* Muted slate gray for long text blocks */
   max-width: 680px;
   margin: 0 auto;
 }
 .profile-photo {
-  width: 140px;
-  height: 200px;
+  width: 160px;
+  height: 160px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center 20%;
   border: 3px solid #38bdf8;
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
   margin-bottom: 16px;
+}
+
+/* Header call-to-action buttons */
+.header-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.btn-primary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition:
+    transform 0.15s,
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+.btn-primary {
+  background-color: #38bdf8;
+  color: #0f172a;
+  border: 1px solid #38bdf8;
+}
+
+.btn-primary:hover {
+  background-color: #7dd3fc;
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.btn-ghost:hover {
+  border-color: #38bdf8;
+  color: #38bdf8;
+  transform: translateY(-2px);
+}
+
+.btn-ghost i {
+  font-size: 1.15rem;
 }
 @media (max-width: 600px) {
   .header-profile h1 {
