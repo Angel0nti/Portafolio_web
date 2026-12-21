@@ -37,10 +37,12 @@ const connectDB = async (
     );
 
     const options: ConnectOptions = {
-      bufferCommands: false,
-      serverSelectionTimeoutMS: 5000,
+      bufferCommands: false, // Evita que Mongoose ponga peticiones en fila de espera infinita
     };
-    const db = await mongoose.connect(MONGODB_URI, options);
+    // serverSelectionTimeoutMS va en la URI: los tipos de Mongoose en Vercel no lo reconocen como opción
+    const separator = MONGODB_URI.includes('?') ? '&' : '?';
+    const uri = `${MONGODB_URI}${separator}serverSelectionTimeoutMS=5000`;
+    const db = await mongoose.connect(uri, options);
 
     isConnected = db.connections[0].readyState === 1;
     console.log('¡Connected successfully to MongoDB Atlas!');
