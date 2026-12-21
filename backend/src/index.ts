@@ -1,6 +1,6 @@
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
-import mongoose from 'mongoose';
+import mongoose, { ConnectOptions } from 'mongoose';
 import jwt from 'jsonwebtoken';
 import dotenv from 'dotenv';
 import rateLimit from 'express-rate-limit';
@@ -36,10 +36,11 @@ const connectDB = async (
       '[Mongo] Canal inactivo detectado. Levantando conexión fresca...',
     );
 
-    const db = await mongoose.connect(MONGODB_URI, {
-      bufferCommands: false, // Evita que Mongoose ponga peticiones en fila de espera infinita
-      serverSelectionTimeoutMS: 5000, // Limita el tiempo de espera a 5s para evitar que Vercel cancele por Timeout
-    });
+    const options: ConnectOptions = {
+      bufferCommands: false,
+      serverSelectionTimeoutMS: 5000,
+    };
+    const db = await mongoose.connect(MONGODB_URI, options);
 
     isConnected = db.connections[0].readyState === 1;
     console.log('¡Connected successfully to MongoDB Atlas!');
