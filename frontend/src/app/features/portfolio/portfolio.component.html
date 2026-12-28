@@ -9,6 +9,9 @@
   <app-strengths />
   <hr />
   <app-contact />
+  <footer class="site-footer">
+    <p>© {{ currentYear }} Angel Ontiveros Alvarez · All rights reserved</p>
+  </footer>
   @if (authService.isLoggedIn()) {
     <div class="logout-container">
       <button class="logout-btn" (click)="logout()">Logout</button>

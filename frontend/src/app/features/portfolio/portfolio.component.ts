@@ -19,9 +19,13 @@ import { ProfileEditorComponent } from '../profile-editor/profile-editor.compone
     ContactComponent,
   ],
   templateUrl: './portfolio.component.html',
+  styleUrl: './portfolio.component.css',
 })
 export class PortfolioComponent {
   public authService = inject(AuthService);
+
+  // Footer year updates itself every January 1st
+  currentYear = new Date().getFullYear();
 
   logout() {
     this.authService.logout();
